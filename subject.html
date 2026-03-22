@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subject Resources</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1 id="subjectTitle"></h1>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="notes.html">Notes</a>
+    <a href="attendance.html">Attendance</a>
+  </nav>
+
+  <a href="notes.html">⬅ Back</a>
+  
+  <button onclick="logout()">Logout</button>
+  <button class="dark-btn" onclick="toggleDark()">🌙</button>
+</header>
+
+<div class="container column">
+
+  <h2>📚 Notes</h2>
+  <ul id="notesList"></ul>
+
+  <h2>📝 Previous Year Questions</h2>
+  <ul id="pyqList"></ul>
+
+</div>
+
+<script src="script.js"></script>
+<script>checkLogin();</script>
+
+<script>
+const data = {
+  DSA: {
+    notes: ["Arrays.pdf", "LinkedList.pdf"],
+    pyq: ["DSA_2023.pdf", "DSA_2022.pdf"]
+  },
+  DBMS: {
+    notes: ["SQL.pdf", "Normalization.pdf"],
+    pyq: ["DBMS_2023.pdf"]
+  },
+  OS: {
+    notes: ["Process.pdf", "Scheduling.pdf"],
+    pyq: ["OS_2022.pdf"]
+  },
+  OOP: {
+    notes: ["Classes.pdf", "Inheritance.pdf"],
+    pyq: ["OOP_2023.pdf"]
+  }
+};
+
+const subject = localStorage.getItem("subject");
+document.getElementById("subjectTitle").innerText = subject + " Resources";
+
+const notesList = document.getElementById("notesList");
+const pyqList = document.getElementById("pyqList");
+
+data[subject].notes.forEach(note => {
+  let li = document.createElement("li");
+  li.innerHTML = `<a href="#">📄 ${note}</a>`;
+  notesList.appendChild(li);
+});
+
+data[subject].pyq.forEach(q => {
+  let li = document.createElement("li");
+  li.innerHTML = `<a href="#">📝 ${q}</a>`;
+  pyqList.appendChild(li);
+});
+</script>
+
+</body>
+</html>

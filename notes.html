@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subjects</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Subjects</h1>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="notes.html">Notes</a>
+    <a href="attendance.html">Attendance</a>
+  </nav>
+
+  <input type="text" id="searchBar" placeholder="🔍 Search subject...">
+  
+  <button onclick="logout()">Logout</button>
+  <button class="dark-btn" onclick="toggleDark()">🌙</button>
+</header>
+
+<div class="container">
+
+  <div class="card" onclick="openSubject('DSA')">DSA</div>
+  <div class="card" onclick="openSubject('DBMS')">DBMS</div>
+  <div class="card" onclick="openSubject('OS')">OS</div>
+  <div class="card" onclick="openSubject('OOP')">OOP</div>
+
+</div>
+
+<script src="script.js"></script>
+<script>checkLogin();</script>
+
+</body>
+</html>
